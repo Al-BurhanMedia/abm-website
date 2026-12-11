@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand: #280a00;
+  --color-background: #ffffff;
+  --color-foreground: #280a00;
+  --font-sans: var(--font-poppins);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html {
+  /* keep anchor targets clear of the sticky header */
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
