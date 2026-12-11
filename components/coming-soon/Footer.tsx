@@ -16,7 +16,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full bg-white">
+    <footer className="w-full bg-background">
       <motion.div
         initial="hidden"
         whileInView="show"

@@ -2,9 +2,13 @@
 
 @theme inline {
   --color-brand: #280a00;
-  --color-background: #ffffff;
-  --color-foreground: #280a00;
+  --color-ink: #230700;
+  --color-accent: #633201;
+  --color-muted: #65483d;
+  --color-background: #fffffc;
+  --color-foreground: #230700;
   --font-sans: var(--font-poppins);
+  --font-gothic: var(--font-didact);
 }
 
 @media (prefers-reduced-motion: no-preference) {
