@@ -102,7 +102,9 @@ export default function Hero() {
             className={`${buttonBase} border border-[#d6ccc7] text-muted hover:border-[#b9aaa3] hover:bg-ink/4 hover:text-ink`}
           >
             Support Our Work
-          </motion.a>
+          </motion.a> 
+
+          
         </div>
       </motion.div>
     </section>
