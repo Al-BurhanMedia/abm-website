@@ -8,7 +8,7 @@ export const siteConfig = {
   shortName: "ABM",
   arabicName: "قناة البرهان",
   tagline: "There's more to Islam than you think.",
-  title: "Al-Burhan Media – There's More to Islam Than You Think",
+  title: "Al-Burhan Media: There's More to Islam Than You Think",
   description:
     "Al-Burhan Media is an Islamic media organisation sharing authentic Islamic knowledge through reflections, lectures, publications and community experiences.",
   url: (

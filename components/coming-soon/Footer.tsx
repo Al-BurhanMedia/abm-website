@@ -32,12 +32,12 @@ export default function Footer() {
           <Link
             href="/"
             onClick={scrollToTop}
-            aria-label="Al-Burhan Media — back to top"
+            aria-label="Al-Burhan Media, back to top"
             className="block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           >
             <Image
               src="/images/logo2.svg"
-              alt="Al-Burhan Media — قناة البرهان"
+              alt="Al-Burhan Media, قناة البرهان"
               width={184}
               height={75}
               className="h-14 w-auto lg:h-[75px]"

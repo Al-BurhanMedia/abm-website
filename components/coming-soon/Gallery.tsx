@@ -5,7 +5,7 @@ import CurvedCarousel, { type CarouselItem } from "./CurvedCarousel";
 /**
  * Themes shown in the curved hero carousel.
  * Drop flat photos into /public/images/hero/ named after `file`
- * (any of .webp, .jpg, .jpeg, .png, .avif) — they are picked up on the next build.
+ * (any of .webp, .jpg, .jpeg, .png, .avif). They are picked up on the next build.
  * `width` is the card width in px at a 1440px viewport.
  */
 const THEMES = [
