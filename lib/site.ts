@@ -34,7 +34,7 @@ export const siteConfig = {
   twitterHandle: "@alburhan_media",
   linktree: "https://linktr.ee/alburhan.media",
   links: {
-    community: "https://chat.whatsapp.com/Goph1it517KChHvGXi64uo",
+    community: "https://whatsapp.com/channel/0029Va5KV1OI7BeEfENtyL0z",
     donate: "https://paystack.com/pay/alburhanmedia",
   },
   //reusable for the footer and the "Our Socials" section.

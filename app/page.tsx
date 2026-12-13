@@ -6,7 +6,6 @@ import {
   Preparing,
   Notify,
   Footer,
-  Reveal,
 } from "@/components/coming-soon";
 
 export default function ComingSoonPage() {
@@ -16,15 +15,9 @@ export default function ComingSoonPage() {
       <main className="flex flex-1 flex-col">
         <Hero />
         <Gallery />
-        <Reveal>
-          <About />
-        </Reveal>
-        <Reveal>
-          <Preparing />
-        </Reveal>
-        <Reveal>
-          <Notify />
-        </Reveal>
+        <About />
+        <Preparing />
+        <Notify />
       </main>
       <Footer />
     </>
