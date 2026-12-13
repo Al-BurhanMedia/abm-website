@@ -38,10 +38,10 @@ export default function Header() {
           className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
         >
           <Image
-            src="/images/logo.svg"
+            src="/images/logo-mark.png"
             alt="Al-Burhan Media"
-            width={94}
-            height={84}
+            width={781}
+            height={688}
             preload
             className={`w-auto transition-[height] duration-300 ${
               scrolled ? "h-11 lg:h-16" : "h-14 lg:h-21"

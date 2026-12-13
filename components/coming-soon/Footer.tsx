@@ -36,11 +36,11 @@ export default function Footer() {
             className="block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           >
             <Image
-              src="/images/logo2.svg"
-              alt="Al-Burhan Media, قناة البرهان"
-              width={184}
-              height={75}
-              className="h-14 w-auto lg:h-[75px]"
+              src="/images/logo-mark.png"
+              alt="Al-Burhan Media"
+              width={781}
+              height={688}
+              className="h-14 w-auto lg:h-[72px]"
             />
           </Link>
         </motion.div>
@@ -50,7 +50,7 @@ export default function Footer() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-sm font-light text-[#65483D] lg:text-base"
         >
-          © 2026 Al-Burhan Media. Coming soon.
+          © 2026 Al-Burhan Media.
         </motion.p>
       </motion.div>
     </footer>
