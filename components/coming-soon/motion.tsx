@@ -135,59 +135,7 @@ export function DrawLine({ delay = 0, className = "" }: { delay?: number; classN
 }
 
 /* ------------------------------------------------------------------ */
-/*  Concentric arches (the logo's motif), drawn in, then breathing     */
-/* ------------------------------------------------------------------ */
-const ARCHES = [0, 26, 52].map((inset) => {
-  const left = 10 + inset;
-  const right = 190 - inset;
-  const r = (right - left) / 2;
-  return `M ${left} 240 V 100 A ${r} ${r} 0 0 1 ${right} 100 V 240`;
-});
-
-export function ArchOrnament({
-  className = "",
-  stroke = "currentColor",
-  strokeWidth = 1.5,
-  delay = 0,
-}: {
-  className?: string;
-  stroke?: string;
-  strokeWidth?: number;
-  delay?: number;
-}) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.svg
-      aria-hidden
-      viewBox="0 0 200 240"
-      fill="none"
-      className={`pointer-events-none ${className}`}
-      animate={reduce ? undefined : { y: [0, -10, 0] }}
-      transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-    >
-      {ARCHES.map((d, i) => (
-        <motion.path
-          key={d}
-          d={d}
-          stroke={stroke}
-          strokeWidth={strokeWidth}
-          vectorEffect="non-scaling-stroke"
-          initial={reduce ? false : { pathLength: 0, opacity: 0 }}
-          whileInView={{ pathLength: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{
-            pathLength: { duration: 2.2, delay: delay + i * 0.25, ease: EASE },
-            opacity: { duration: 0.4, delay: delay + i * 0.25 },
-          }}
-        />
-      ))}
-    </motion.svg>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/*  About image: opens from an arch, drifts with scroll, breathes,     */
-/*  and a soft band of window light passes over it now and then.       */
+/*  About image: opens from an arch and drifts slightly with scroll.   */
 /* ------------------------------------------------------------------ */
 export function ArchImage({
   children,
@@ -221,68 +169,28 @@ export function ArchImage({
 
   return (
     <div ref={ref} className={`relative ${className}`}>
-      <ArchOrnament
-        className="absolute -top-[14%] -right-[7%] w-[44%] text-accent/35 max-sm:hidden"
-        delay={0.5}
-      />
       <motion.div
         className="relative aspect-[3/2] w-full overflow-hidden rounded-[20px] bg-[#efe6db]"
         style={{ clipPath }}
       >
         <motion.div className="absolute inset-[-8%]" style={{ y }}>
           <motion.div className="absolute inset-0" style={{ scale }}>
-            <motion.div
-              className="absolute inset-0"
-              animate={reduce ? undefined : { scale: [1, 1.045, 1] }}
-              transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-            >
-              {children}
-            </motion.div>
+            <div className="absolute inset-0">{children}</div>
           </motion.div>
         </motion.div>
-
-        {!reduce && (
-          <motion.span
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-[linear-gradient(90deg,transparent,rgba(255,244,222,0.28),transparent)] mix-blend-soft-light"
-            animate={{ x: ["0%", "400%"] }}
-            transition={{
-              duration: 3.2,
-              delay: 2.2,
-              repeat: Infinity,
-              repeatDelay: 7,
-              ease: "easeInOut",
-            }}
-          />
-        )}
       </motion.div>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/*  Slow drifting lamp-light glows for dark sections                   */
+/*  Static lamp-light glows for dark sections                          */
 /* ------------------------------------------------------------------ */
 export function AmbientGlow() {
-  const reduce = useReducedMotion();
-  const loop = (duration: number) => ({
-    duration,
-    repeat: Infinity,
-    repeatType: "mirror" as const,
-    ease: "easeInOut" as const,
-  });
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <motion.div
-        className="absolute -top-1/3 left-[-10%] h-[80%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgba(217,147,77,0.22),transparent)] blur-2xl"
-        animate={reduce ? undefined : { x: ["0%", "35%"], y: ["0%", "25%"], scale: [1, 1.15] }}
-        transition={loop(18)}
-      />
-      <motion.div
-        className="absolute -bottom-1/3 right-[-5%] h-[90%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgba(99,50,1,0.55),transparent)] blur-2xl"
-        animate={reduce ? undefined : { x: ["0%", "-30%"], y: ["0%", "-15%"], scale: [1.1, 0.95] }}
-        transition={loop(22)}
-      />
+      <div className="absolute -top-1/3 left-[-10%] h-[80%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgba(217,147,77,0.22),transparent)] blur-2xl" />
+      <div className="absolute -bottom-1/3 right-[-5%] h-[90%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgba(99,50,1,0.55),transparent)] blur-2xl" />
     </div>
   );
 }

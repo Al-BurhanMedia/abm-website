@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
 import { sectionContainer, sectionHeading } from "./shared";
-import { AmbientGlow, AnimatedHeading, ArchOrnament, EASE, FadeIn } from "./motion";
+import { AmbientGlow, AnimatedHeading, EASE, FadeIn } from "./motion";
 
 const swap = {
   initial: { opacity: 0, y: 8 },
@@ -49,10 +49,6 @@ export default function Notify() {
       className="relative isolate w-full overflow-hidden bg-brand text-white"
     >
       <AmbientGlow />
-      <ArchOrnament
-        className="absolute -bottom-[2%] right-[4%] -z-0 w-[min(34vw,420px)] text-white/[0.08] max-lg:hidden"
-        strokeWidth={1.25}
-      />
       <div
         className={`${sectionContainer} relative grid grid-cols-1 items-center gap-12 py-[clamp(4.5rem,8vw,7.5rem)] lg:grid-cols-2 lg:gap-20`}
       >

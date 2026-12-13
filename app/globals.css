@@ -9,19 +9,6 @@
   --color-foreground: #230700;
   --font-sans: var(--font-poppins);
   --font-gothic: var(--font-didact);
-
-  --animate-breathe: breathe 2.8s ease-in-out infinite;
-  @keyframes breathe {
-    0%,
-    100% {
-      transform: scale(1);
-      opacity: 0.55;
-    }
-    50% {
-      transform: scale(2.4);
-      opacity: 0;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

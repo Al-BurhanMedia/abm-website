@@ -55,14 +55,7 @@ export default function Preparing() {
                 <p className="max-w-[520px] font-gothic text-[17px] leading-[1.45] text-muted transition-colors duration-500 group-hover:text-ink">
                   {row.description}
                 </p>
-                <span className="inline-flex w-fit items-center justify-center gap-2.5 justify-self-start rounded-full border border-[#d9c8b8] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted transition-colors duration-500 group-hover:border-accent/50 group-hover:text-accent md:justify-self-end">
-                  <span aria-hidden className="relative flex size-1.5">
-                    <span
-                      className="absolute inset-0 rounded-full bg-accent animate-breathe motion-reduce:animate-none"
-                      style={{ animationDelay: `${i * 0.6}s` }}
-                    />
-                    <span className="relative size-1.5 rounded-full bg-accent" />
-                  </span>
+                <span className="inline-flex w-fit items-center justify-center justify-self-start rounded-full border border-[#d9c8b8] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted transition-colors duration-500 group-hover:border-accent/50 group-hover:text-accent md:justify-self-end">
                   At Launch
                 </span>
               </FadeIn>
