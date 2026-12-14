@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
 import { sectionContainer, sectionHeading } from "./shared";
 import { AmbientGlow, AnimatedHeading, EASE, FadeIn } from "./motion";
+import { supabaseBrowser } from "@/lib/supabase-browser";
 
 const swap = {
   initial: { opacity: 0, y: 8 },
@@ -14,18 +15,19 @@ const swap = {
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-// TODO: wire to the waitlist provider when the backend is ready.
 export default function Notify() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+  const [feedback, setFeedback] = useState("");
   const reduce = useReducedMotion();
   const [fieldRef, animateField] = useAnimate<HTMLDivElement>();
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const value = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    const value = email.trim().toLowerCase();
+    if (value.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
       setStatus("error");
+      setFeedback("Please enter a valid email address.");
       if (!reduce && fieldRef.current) {
         animateField(
           fieldRef.current,
@@ -35,11 +37,35 @@ export default function Notify() {
       }
       return;
     }
+
+    if (!supabaseBrowser) {
+      setStatus("error");
+      setFeedback("Signup is temporarily unavailable. Please try again later.");
+      return;
+    }
+
     setStatus("submitting");
-    window.setTimeout(() => {
+    setFeedback("");
+
+    try {
+      const { error } = await supabaseBrowser
+        .from("waitlist_signups")
+        .insert({ email: value });
+
+      if (error) {
+        setStatus("error");
+        setFeedback(
+          "We couldn't add your email right now. If you've already joined, thank you.",
+        );
+        return;
+      }
+
       setStatus("success");
       setEmail("");
-    }, 700);
+    } catch {
+      setStatus("error");
+      setFeedback("We couldn't add your email right now. Please try again later.");
+    }
   }
 
   return (
@@ -98,7 +124,10 @@ export default function Notify() {
                 aria-describedby="notify-message"
                 onChange={(e) => {
                   setEmail(e.target.value);
-                  if (status === "error") setStatus("idle");
+                  if (status === "error") {
+                    setStatus("idle");
+                    setFeedback("");
+                  }
                 }}
                 className="min-w-0 flex-1 bg-transparent px-4 text-[15px] text-white outline-none placeholder:text-white/35 disabled:opacity-60 sm:px-5"
               />
@@ -154,7 +183,7 @@ export default function Notify() {
                   {...swap}
                   className="block"
                 >
-                  {status === "error" && "Please enter a valid email address."}
+                  {status === "error" && feedback}
                   {status === "success" &&
                     "Thank you. You're on the list. We'll write to you once, on the day we open."}
                   {(status === "idle" || status === "submitting") &&
