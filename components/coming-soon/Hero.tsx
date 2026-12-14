@@ -38,7 +38,7 @@ export default function Hero() {
       <motion.div style={{ y, opacity }} className="mx-auto flex max-w-5xl flex-col items-center">
         <h1
           id="hero-heading"
-          className="text-[clamp(2.125rem,1.53rem+2.535vw,3.8125rem)] font-medium leading-[0.9] tracking-[-0.03em] text-ink"
+          className="text-[clamp(1.625rem,0.85rem+4vw,3.8125rem)] font-medium leading-[0.9] tracking-[-0.03em] text-ink"
         >
           <span className="mb-[-0.14em] block overflow-hidden pb-[0.14em] text-balance">
             <motion.span
@@ -47,15 +47,17 @@ export default function Hero() {
               animate={{ y: 0 }}
               transition={fadeUp(0.15, 0.9)}
             >
-              There is More to{" "}
-              <motion.span
-                className="text-accent"
-                initial={enter ? { color: "#230700" } : false}
-                animate={{ color: "#633201" }}
-                transition={fadeUp(0.9, 0.8)}
-              >
-                Islam
-              </motion.span>
+              {"There is More to "}
+              <span className="hidden sm:inline">
+                <motion.span
+                  className="text-accent"
+                  initial={enter ? { color: "#230700" } : false}
+                  animate={{ color: "#633201" }}
+                  transition={fadeUp(0.9, 0.8)}
+                >
+                  Islam
+                </motion.span>
+              </span>
             </motion.span>
           </span>
           <span className="mb-[-0.14em] block overflow-hidden pb-[0.14em] text-balance">
@@ -65,6 +67,7 @@ export default function Hero() {
               animate={{ y: 0 }}
               transition={fadeUp(0.28, 0.9)}
             >
+              <span className="text-accent sm:hidden">Islam </span>
               than you Think
             </motion.span>
           </span>
